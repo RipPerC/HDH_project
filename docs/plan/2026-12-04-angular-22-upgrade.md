@@ -24,6 +24,8 @@ Upgrade the frontend from Angular 14 to Angular 22. Dependabot PRs bumping `@ang
 - [x] TypeScript 6 fixes: removed deprecated `baseUrl` and `downlevelIteration` from `tsconfig.json` and replaced `src/...` imports with relative imports.
 - [x] `ng update` 22 migrations: `withXhr()` for `provideHttpClient`, `istanbul-lib-instrument` dev dependency, tsconfig updates.
 - Optional migrations (`use-application-builder`, `control-flow-migration`) intentionally not applied.
+- [x] Full Compose stack verified (`--profile frontend`): db, backend and frontend healthy; `/actuator/health` 200, `/v1/film` 401 without token (directly and via the frontend proxy), SPA served on port 4200.
+- [x] `backend/Dockerfile` now calls the image's `mvn` instead of `mvnw`: the Maven base image sets `MAVEN_CONFIG`, which `mvnw` treated as a lifecycle phase and broke the image build.
 
 ## Tests
 
