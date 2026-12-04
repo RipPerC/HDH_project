@@ -9,7 +9,7 @@ For shared repository conventions, see [AGENTS.md](AGENTS.md). Application-speci
 | Directory | Contents |
 | --- | --- |
 | `backend/` | Java 21 / Spring Boot API, Maven wrapper, tests, Flyway migrations, and backend Dockerfile |
-| `frontend/` | Angular application and frontend Dockerfile |
+| `frontend/` | Angular 22 application and frontend Dockerfile |
 | `docs/` | Repository-level plans and the Postman collection |
 | `compose.yaml` | Local database, backend, and optional frontend services |
 
@@ -21,7 +21,7 @@ The frontend was imported from [`RipPerC/HDH_frontend`](https://github.com/RipPe
 
 - Java 21
 - Maven 3.9.16 (or use the included Maven wrapper)
-- Node.js 24 and npm for the Angular application (upgrade from 14 to 22 in progress)
+- Node.js 24 and npm for the Angular 22 application
 - Docker Engine with the Compose plugin for containerized development
 
 ## Configuration

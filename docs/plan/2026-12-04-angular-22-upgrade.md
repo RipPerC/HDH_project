@@ -20,9 +20,10 @@ Upgrade the frontend from Angular 14 to Angular 22. Dependabot PRs bumping `@ang
 
 ## Progress
 
-- [x] 15, 16, 17, 18, 19, 20, 21 applied (Angular 21.2.x, TypeScript 5.9); clean `npm ci`, build and 14/14 tests pass at 19, 20 and 21.
-- [ ] 22.
-- [ ] Build and test at the final version; fix any breakages.
+- [x] 15 through 22 applied (Angular 22.3.x, TypeScript 6.0); clean `npm ci`, build and 14/14 tests pass at 19, 20, 21 and 22.
+- [x] TypeScript 6 fixes: removed deprecated `baseUrl` and `downlevelIteration` from `tsconfig.json` and replaced `src/...` imports with relative imports.
+- [x] `ng update` 22 migrations: `withXhr()` for `provideHttpClient`, `istanbul-lib-instrument` dev dependency, tsconfig updates.
+- Optional migrations (`use-application-builder`, `control-flow-migration`) intentionally not applied.
 
 ## Tests
 

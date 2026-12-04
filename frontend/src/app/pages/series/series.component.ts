@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // declare function data(): void;
 
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
     selector: 'app-series',
     templateUrl: './series.component.html',
     styleUrls: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SeriesComponent implements OnInit {
