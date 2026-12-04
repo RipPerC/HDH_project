@@ -20,8 +20,8 @@ Upgrade the frontend from Angular 14 to Angular 22. Dependabot PRs bumping `@ang
 
 ## Progress
 
-- [x] 15, 16, 17, 18, 19 applied (Angular 19.2.x, TypeScript 5.8).
-- [ ] 20, 21, 22.
+- [x] 15, 16, 17, 18, 19, 20 applied (Angular 20.3.x, TypeScript 5.8); clean `npm ci`, build and 14/14 tests pass at 19 and 20.
+- [ ] 21, 22.
 - [ ] Build and test at the final version; fix any breakages.
 
 ## Tests
