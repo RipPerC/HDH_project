@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { FilmService } from './film.service';
 import { Film } from '../pages/model/film.model';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('FilmService', () => {
   let service: FilmService;
@@ -9,9 +10,9 @@ describe('FilmService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [FilmService],
-    });
+    imports: [],
+    providers: [FilmService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
     service = TestBed.inject(FilmService);
     httpMock = TestBed.inject(HttpTestingController);
   });
