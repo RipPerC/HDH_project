@@ -11,9 +11,10 @@ const up = 'assets/images/sort/up.png';
 const down = 'assets/images/sort/down.png';
 
 @Component({
-  selector: 'app-films',
-  templateUrl: './films.component.html',
-  styleUrls: [],
+    selector: 'app-films',
+    templateUrl: './films.component.html',
+    styleUrls: [],
+    standalone: false
 })
 export class FilmsComponent implements OnInit, OnDestroy {
   public allFilms: Film[] = [];

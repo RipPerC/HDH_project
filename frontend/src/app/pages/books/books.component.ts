@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-books',
-  templateUrl: './books.component.html',
-  styleUrls: [],
+    selector: 'app-books',
+    templateUrl: './books.component.html',
+    styleUrls: [],
+    standalone: false
 })
 export class BooksComponent implements OnInit {
   constructor() {}

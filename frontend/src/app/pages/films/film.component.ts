@@ -6,9 +6,10 @@ import Swal from 'sweetalert2';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-film',
-  templateUrl: './film.component.html',
-  styleUrls: [],
+    selector: 'app-film',
+    templateUrl: './film.component.html',
+    styleUrls: [],
+    standalone: false
 })
 export class FilmComponent implements OnInit {
   public filmForm!: FormGroup;

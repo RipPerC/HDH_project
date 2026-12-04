@@ -3,9 +3,10 @@ import { Component, OnInit } from '@angular/core';
 // declare function data(): void;
 
 @Component({
-  selector: 'app-series',
-  templateUrl: './series.component.html',
-  styleUrls: [],
+    selector: 'app-series',
+    templateUrl: './series.component.html',
+    styleUrls: [],
+    standalone: false
 })
 export class SeriesComponent implements OnInit {
   // private myScriptElement: HTMLScriptElement;
