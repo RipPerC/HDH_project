@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { FilmsComponent } from './films.component';
-import { FilmService } from 'src/app/services/film.service';
+import { FilmService } from '../../services/film.service';
 import { Film } from '../model/film.model';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';

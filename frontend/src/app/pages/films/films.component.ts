@@ -1,19 +1,21 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import Swal from 'sweetalert2';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 import { Film } from '../model/film.model';
-import { FilmService } from 'src/app/services/film.service';
+import { FilmService } from '../../services/film.service';
 
 const noSort = 'assets/images/sort/stay.png';
 const up = 'assets/images/sort/up.png';
 const down = 'assets/images/sort/down.png';
 
 @Component({
-  selector: 'app-films',
-  templateUrl: './films.component.html',
-  styleUrls: [],
+    selector: 'app-films',
+    templateUrl: './films.component.html',
+    styleUrls: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FilmsComponent implements OnInit, OnDestroy {
   public allFilms: Film[] = [];

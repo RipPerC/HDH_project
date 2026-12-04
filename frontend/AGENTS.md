@@ -2,7 +2,7 @@
 
 ## Application
 
-This directory contains the Angular 14.2 application imported from `RipPerC/HDH_frontend`. Keep its Node/Angular build independent from the Spring Boot build in `backend/`.
+This directory contains the Angular 22 application imported from `RipPerC/HDH_frontend` (upgraded stepwise from Angular 14; see `docs/plan/2026-12-04-angular-22-upgrade.md`). Keep its Node/Angular build independent from the Spring Boot build in `backend/`.
 
 ## Development and validation
 

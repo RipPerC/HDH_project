@@ -9,7 +9,7 @@ For shared repository conventions, see [AGENTS.md](AGENTS.md). Application-speci
 | Directory | Contents |
 | --- | --- |
 | `backend/` | Java 21 / Spring Boot API, Maven wrapper, tests, Flyway migrations, and backend Dockerfile |
-| `frontend/` | Angular 14 application and frontend Dockerfile |
+| `frontend/` | Angular 22 application and frontend Dockerfile |
 | `docs/` | Repository-level plans and the Postman collection |
 | `compose.yaml` | Local database, backend, and optional frontend services |
 
@@ -21,7 +21,7 @@ The frontend was imported from [`RipPerC/HDH_frontend`](https://github.com/RipPe
 
 - Java 21
 - Maven 3.9.16 (or use the included Maven wrapper)
-- Node.js 24 and npm for the existing Angular 14.2 application
+- Node.js 24 and npm for the Angular 22 application
 - Docker Engine with the Compose plugin for containerized development
 
 ## Configuration
@@ -42,6 +42,28 @@ Database and server settings are supplied through environment variables:
 Do not use the empty password default outside a local environment. Database schema changes are managed by Flyway migrations in `backend/src/main/resources/db/migration`; Hibernate validates the schema at startup and does not modify it. For an existing `data` schema without Flyway history, startup baselines it and applies the initial idempotent migration, including sequences aligned to existing IDs.
 
 The OIDC values in `env/dev/.env` are examples only; replace them with values for a configured identity provider before using protected endpoints. The backend does not issue tokens or manage user accounts. Angular is a public client and must use OAuth 2.0 / OpenID Connect Authorization Code with PKCE; never put a client secret in browser code. After login, send the access token in `Authorization: Bearer <access-token>`. CORS only controls browser cross-origin access; it does not authenticate callers.
+
+## Quick start
+
+1. Set private local values in `env/dev/.env` (at minimum `DB_PASSWORD`, and real `OIDC_ISSUER_URI`, `OIDC_JWKS_URI` and `OIDC_AUDIENCE` values for protected endpoints).
+2. From the repository root, start everything (PostgreSQL, backend and Angular):
+
+   ```shell
+   docker compose --env-file env/dev/.env --profile frontend up --build -d
+   ```
+
+3. Open the services:
+
+   | Service | URL |
+   | --- | --- |
+   | Frontend | `http://localhost:4200` |
+   | Backend API | `http://localhost:8089/v1` |
+   | Backend health | `http://localhost:8089/actuator/health` |
+
+4. Check status and logs with `docker compose --env-file env/dev/.env ps` and `docker compose --env-file env/dev/.env logs -f backend`.
+5. Stop with `docker compose --env-file env/dev/.env down` (add `-v` to also delete the database volume).
+
+To run only the database and backend and develop Angular locally, omit `--profile frontend` and run `npm start` from `frontend/` (see below). Ports can be changed with `BACKEND_PORT` and `FRONTEND_PORT` in `env/dev/.env`.
 
 ## Run with Docker Compose
 
@@ -104,9 +126,9 @@ npm run build
 npm test -- --watch=false
 ```
 
-The imported frontend currently contains no `*.spec.ts` files, so Karma discovers zero tests and exits unsuccessfully until frontend tests are added.
+The frontend contains Karma/Jasmine specs (currently 14 tests). `npm test` uses `ng test`, which launches a browser, so a local Chrome or Edge is required.
 
-For local development, start the backend and database with Compose, then run `npm start` in `frontend/`. The Angular development environment calls `http://localhost:8089/v1` directly; the production container uses the same-origin `/v1` proxy.
+For local development, start the backend and database with Compose, then run `npm start` in `frontend/` and open `http://localhost:4200`. The Angular development environment calls `http://localhost:8089/v1` directly; the production container uses the same-origin `/v1` proxy.
 
 ## API
 

@@ -1,14 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Film } from '../model/film.model';
-import { FilmService } from 'src/app/services/film.service';
+import { FilmService } from '../../services/film.service';
 import Swal from 'sweetalert2';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-film',
-  templateUrl: './film.component.html',
-  styleUrls: [],
+    selector: 'app-film',
+    templateUrl: './film.component.html',
+    styleUrls: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FilmComponent implements OnInit {
   public filmForm!: FormGroup;

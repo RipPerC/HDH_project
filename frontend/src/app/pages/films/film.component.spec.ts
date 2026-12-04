@@ -3,7 +3,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { FilmComponent } from './film.component';
-import { FilmService } from 'src/app/services/film.service';
+import { FilmService } from '../../services/film.service';
 
 describe('FilmComponent', () => {
   let component: FilmComponent;
