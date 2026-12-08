@@ -16,6 +16,7 @@ public class Episode {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "episode_id_sequence")
     private long id;
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "FK_SERIE", nullable = false)
     private Serie serie;
@@ -34,6 +35,11 @@ public class Episode {
         this.episode = episode;
         this.audio = audio;
         this.subtitle = subtitle;
+    }
+
+    @ToString.Include(name = "serieId")
+    private Long serieId() {
+        return serie == null ? null : serie.getId();
     }
 
     @Override

@@ -26,6 +26,7 @@ public class Serie {
     private Boolean downloaded;
     @Column(name = "WEB")
     private String web;
+    @ToString.Exclude
     @OneToMany(mappedBy = "serie")
     private Set<Episode> listEpisodes;
 
